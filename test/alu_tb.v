@@ -109,7 +109,7 @@ module alu_tb;
         if (errors == 0)
             $display("ALL TESTS PASSED!");
         else
-            $display("FAILED: %0d errors", errors);
+            $fatal(1, "FAILED: %0d errors", errors);
 
         $display("----------------------------");
 
