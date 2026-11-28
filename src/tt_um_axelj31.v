@@ -41,6 +41,22 @@ module tt_um_axelj31 (
     assign uio_out = 8'b00000000;
     assign uio_oe  = 8'b00000000;
 
+    // =====================================================
+    // GF180MCU 512x8 SRAM
+    // =====================================================
+
+    wire [7:0] sram_q;
+
+    gf180mcu_ocd_ip_sram__sram512x8m8wm1 my_sram (
+        .CLK  (clk),
+        .CEN  (1'b0),
+        .GWEN (1'b1),
+        .WEN  (8'hFF),
+        .A    (9'b0),
+        .D    (8'b0),
+        .Q    (sram_q)
+    );
+
     // Unused signals
     wire _unused = &{ena, clk, rst_n, zero, carry, overflow, 1'b0};
 
