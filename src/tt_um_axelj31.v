@@ -1,4 +1,3 @@
-
 /*
  * Copyright (c) 2026 Your Name
  * SPDX-License-Identifier: Apache-2.0
@@ -22,8 +21,7 @@ module tt_um_axelj31 (
     wire carry;
     wire overflow;
 
-    // A and B connected directly to the physical pins
-    // Opcode fixed to 000 (example: ADD)
+    // ALU
     alu my_alu (
         .A(ui_in),
         .B(uio_in),
@@ -34,12 +32,7 @@ module tt_um_axelj31 (
         .overflow(overflow)
     );
 
-    // Connect ALU result to dedicated output pins
     assign uo_out = Y;
-
-    // Configure all bidirectional pins as inputs
-    assign uio_out = 8'b00000000;
-    assign uio_oe  = 8'b00000000;
 
     // =====================================================
     // GF180MCU 512x8 SRAM
@@ -57,8 +50,12 @@ module tt_um_axelj31 (
         .Q    (sram_q)
     );
 
+    // Bidirectional pins configured as inputs
+    assign uio_out = 8'b00000000;
+    assign uio_oe  = 8'b00000000;
+
     // Unused signals
-    wire _unused = &{ena, clk, rst_n, zero, carry, overflow, 1'b0};
+    wire _unused = &{ena, rst_n, zero, carry, overflow, sram_q, 1'b0};
 
 endmodule
 
